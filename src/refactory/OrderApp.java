@@ -34,14 +34,13 @@ public class OrderApp {
  
         System.out.println("------------------------"); 
  
-        if (totalTtc1 + totalTtc2 > 30) { 
+        double totalCommande= totalTtc1 + totalTtc2;
+        if (totalCommande > 30) { 
             System.out.println("Réduction !"); 
-        } else { 
-            if (totalTtc1 + totalTtc2 > 20) { 
+        } else if(totalCommande > 20) {  
                 System.out.println("Petite réduction !"); 
-            } else { 
-                System.out.println("Pas de réduction."); 
-            } 
+        } else { 
+                System.out.println("Pas de réduction.");  
         } 
     } 
 }
