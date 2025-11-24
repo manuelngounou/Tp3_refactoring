@@ -2,28 +2,35 @@ package refactory;
 
 public class OrderApp {
 
+    public static double calculTotal(double prixUnitaire, int quantite) {
+    	return prixUnitaire * quantite + prixUnitaire * quantite * 0.2;     	
+    }
+    
+    public static void afficherClient(String nomClient, double prixUnitaire, int quantite, double totalTtc) {
+        System.out.println("Client : " + nomClient); 
+        System.out.println("Prix HT : " + prixUnitaire); 
+        System.out.println("Quantité : " + quantite);
+        System.out.println("Total TTC : " + totalTtc);
+    }
+    
     public static void main(String[] args) { 
         String nomClient1 = "Alice"; 
         double prixUnitaire1 = 10; 
         int quantite1 = 2; 
-        double totalTtc1 = prixUnitaire1 * quantite1 + prixUnitaire1 * quantite1 * 0.2; 
+        double totalTtc1; 
  
         String nomClient2 = "Bob"; 
         double prixUnitaire2 = 15; 
         int quantite2 = 1; 
-        double totalTtc2 = prixUnitaire2 * quantite2 + prixUnitaire2 * quantite2 * 0.2; 
- 
-        System.out.println("Client : " + nomClient1); 
-        System.out.println("Prix HT : " + prixUnitaire1); 
-        System.out.println("Quantité : " + quantite1); 
-        System.out.println("Total TTC : " + totalTtc1); 
- 
+        double totalTtc2;
+
+        totalTtc1 = calculTotal(prixUnitaire1, quantite1);
+        afficherClient(nomClient1, prixUnitaire1, quantite1, totalTtc1);
+
         System.out.println("------------------------"); 
  
-        System.out.println("Client : " + nomClient2); 
-        System.out.println("Prix HT : " + prixUnitaire2); 
-        System.out.println("Quantité : " + quantite2); 
-        System.out.println("Total TTC : " + totalTtc2); 
+        totalTtc2 = calculTotal(prixUnitaire2, quantite2);
+        afficherClient(nomClient2, prixUnitaire2, quantite2, totalTtc2);
  
         System.out.println("------------------------"); 
  
