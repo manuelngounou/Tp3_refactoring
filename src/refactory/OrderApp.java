@@ -2,10 +2,20 @@ package refactory;
 
 public class OrderApp {
 
-    public static double calculTotal(double prixUnitaire, int quantite) {
+	/** 
+	* Calcule le montant TTC d'une commande à partir du prix HT et de la quantité. 
+	* 
+	* @param prixUnitaire prix unitaire hors taxe 
+	* @param quantite  nombre d'articles 
+	* @return totalTtc (TVA 20 % incluse) 
+	*/
+	
+    /*calcul du TotalTTC*/
+	public static double calculTotal(double prixUnitaire, int quantite) {
     	return prixUnitaire * quantite + prixUnitaire * quantite * 0.2;     	
     }
     
+	/*affichage du client*/
     public static void afficherClient(String nomClient, double prixUnitaire, int quantite, double totalTtc) {
         System.out.println("Client : " + nomClient); 
         System.out.println("Prix HT : " + prixUnitaire); 
